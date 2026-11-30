@@ -560,6 +560,8 @@ export type BrandItemBlok = SbBlock & {
    */
   category?: string;
   link?: StoryblokLink;
+  /** Ticked in Storyblok to take the brand off the page without deleting it. */
+  hidden?: boolean;
 };
 
 export type BrandDirectoryBlok = SbBlock & {

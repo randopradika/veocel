@@ -1605,6 +1605,11 @@
       "link": {
         "type": "multilink",
         "description": "Where to buy. Usually an external URL."
+      },
+      "hidden": {
+        "type": "boolean",
+        "display_name": "Hide",
+        "description": "Tick to take the brand off the page without deleting it; untick to bring it back. A hidden brand isn't counted on the category buttons or the A-Z."
       }
     }
   },

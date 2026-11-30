@@ -57,9 +57,13 @@ function categoriesOf(brand: BrandItemBlok): string[] {
 
 export function BrandDirectory({ blok }: { blok: BrandDirectoryBlok }) {
   const categories = blok.categories ?? [];
-  // Memoised so the fallback doesn't hand every render a fresh array and defeat
-  // the memos below.
-  const brands = useMemo(() => blok.brands ?? [], [blok.brands]);
+  // Hidden brands drop out here, before anything is sorted or counted, so they
+  // leave no trace in the grid, the category counts or the alphabet. Memoised so
+  // the filter doesn't hand every render a fresh array and defeat the memos below.
+  const brands = useMemo(
+    () => (blok.brands ?? []).filter((brand) => !brand.hidden),
+    [blok.brands],
+  );
 
   const [category, setCategory] = useState<string>(ALL);
   const [letter, setLetter] = useState<string | null>(null);
