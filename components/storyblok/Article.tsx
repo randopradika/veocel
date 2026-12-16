@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { BlockImage } from "@/components/ui/BlockImage";
 import { Markdown } from "@/components/ui/Markdown";
@@ -161,30 +161,61 @@ function ArticleButton({
  * bold lead (2081:348), and 14/28 small print (2081:350). Tracking is the
  * frame's -0.05em on all three — tighter than the -0.02em book copy elsewhere
  * on the site, and drawn that way on every text layer of this frame.
+ *
+ * Each size is `calc(<size> + var(--body-bump, 0pt))`, so an editor's +1pt to
+ * +4pt (`body_size`) lands at every breakpoint, and each leading is a ratio so
+ * it grows with the type. With nothing added they come to the same 32, 48 and
+ * 28px leading as drawn.
  */
 const TEXT = {
   body: {
-    className: "text-lg leading-[1.6] tracking-[-0.05em] text-ink md:text-xl md:leading-8",
+    className:
+      "text-[length:calc(1.125rem_+_var(--body-bump,0pt))] leading-[1.6] tracking-[-0.05em] text-ink md:text-[length:calc(1.25rem_+_var(--body-bump,0pt))]",
     gap: "line",
   },
   lead: {
     className:
-      "text-2xl leading-[1.35] font-bold tracking-[-0.05em] text-ink md:text-[2rem] md:leading-[48px]",
+      "text-[length:calc(1.5rem_+_var(--body-bump,0pt))] leading-[1.35] font-bold tracking-[-0.05em] text-ink md:text-[length:calc(2rem_+_var(--body-bump,0pt))] md:leading-[1.5]",
     gap: "default",
   },
   note: {
     // Sources are long bare URLs; let them break anywhere rather than overflow.
-    className: "max-w-[1110px] text-sm leading-7 tracking-[-0.05em] text-ink [overflow-wrap:anywhere]",
+    className:
+      "max-w-[1110px] text-[length:calc(0.875rem_+_var(--body-bump,0pt))] leading-[2] tracking-[-0.05em] text-ink [overflow-wrap:anywhere]",
     gap: "none",
   },
 } as const;
 
+/**
+ * The frame draws no sub heading, so this one is set between its neighbours:
+ * bold 24px on desktop and 20px on phones — over the 20px copy, under the 32px
+ * lead. Grey like the copy, or the title's brand blue when the editor picks
+ * it; it grows by `subheading_size` as the copy does by `body_size`.
+ */
+const SUBHEADING =
+  "text-[length:calc(1.25rem_+_var(--subheading-bump,0pt))] leading-[1.35] font-bold tracking-[-0.05em] md:text-[length:calc(1.5rem_+_var(--subheading-bump,0pt))]";
+
+/** `"1"`–`"4"` as points to add; anything else adds nothing. */
+function sizeUp(size: string | undefined): string | undefined {
+  return size && /^[1-4]$/.test(size) ? `${size}pt` : undefined;
+}
+
 function ArticleText({ blok }: { blok: ArticleTextBlok }) {
   const text = TEXT[blok.style ?? "body"] ?? TEXT.body;
+  const subheading = blok.subheading?.trim();
+  const style = {
+    "--subheading-bump": sizeUp(blok.subheading_size),
+    "--body-bump": sizeUp(blok.body_size),
+  } as CSSProperties;
 
   return (
-    <div {...editable(blok)}>
-      <Markdown className={text.className} gap={text.gap}>
+    <div {...editable(blok)} style={style}>
+      {subheading ? (
+        <h2 className={`${SUBHEADING} ${blok.subheading_color === "blue" ? "text-brand" : "text-ink"}`}>
+          {subheading}
+        </h2>
+      ) : null}
+      <Markdown className={`${text.className} ${subheading ? "mt-3 md:mt-4" : ""}`} gap={text.gap}>
         {blok.body}
       </Markdown>
     </div>

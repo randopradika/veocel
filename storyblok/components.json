@@ -1694,6 +1694,45 @@
     "is_root": false,
     "is_nestable": true,
     "schema": {
+      "subheading": {
+        "type": "text",
+        "display_name": "Sub heading",
+        "description": "Set in bold over the body. Optional. For several sub headings, add an Article text block for each, with its own body."
+      },
+      "subheading_color": {
+        "type": "option",
+        "display_name": "Sub heading colour",
+        "options": [
+          {
+            "name": "Blue",
+            "value": "blue"
+          }
+        ],
+        "description": "Empty keeps the grey of the body copy."
+      },
+      "subheading_size": {
+        "type": "option",
+        "display_name": "Sub heading size",
+        "options": [
+          {
+            "name": "+1pt",
+            "value": "1"
+          },
+          {
+            "name": "+2pt",
+            "value": "2"
+          },
+          {
+            "name": "+3pt",
+            "value": "3"
+          },
+          {
+            "name": "+4pt",
+            "value": "4"
+          }
+        ],
+        "description": "Empty keeps the size as designed: 24px on desktop, 20px on phones."
+      },
       "body": {
         "type": "markdown",
         "description": "Blank lines start a new paragraph."
@@ -1715,6 +1754,29 @@
           }
         ],
         "default_value": "body"
+      },
+      "body_size": {
+        "type": "option",
+        "display_name": "Body text size",
+        "options": [
+          {
+            "name": "+1pt",
+            "value": "1"
+          },
+          {
+            "name": "+2pt",
+            "value": "2"
+          },
+          {
+            "name": "+3pt",
+            "value": "3"
+          },
+          {
+            "name": "+4pt",
+            "value": "4"
+          }
+        ],
+        "description": "Empty keeps the size the style is designed at. Applies to Body, Lead and Note alike."
       }
     }
   },

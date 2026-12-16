@@ -605,8 +605,19 @@ export type ArticleBlok = SbBlock & {
   seo_description?: string;
 };
 
+/**
+ * Points added to a text's designed size, `"1"` to `"4"`. Storyblok's `""`
+ * keeps the size as designed.
+ */
+export type SizeUp = "1" | "2" | "3" | "4";
+
 export type ArticleTextBlok = SbBlock & {
   component: "article_text";
+  /** A heading over the body. An article takes as many as it has text blocks. */
+  subheading?: string;
+  /** `blue` sets the sub heading in the brand blue; empty keeps the copy's grey. */
+  subheading_color?: "blue" | "";
+  subheading_size?: SizeUp | "";
   /** Markdown. Blank lines start a new paragraph. */
   body?: string;
   /**
@@ -615,6 +626,8 @@ export type ArticleTextBlok = SbBlock & {
    *   note — small print: sources and references
    */
   style?: "body" | "lead" | "note";
+  /** Sizes the body up in whichever style it has. */
+  body_size?: SizeUp | "";
 };
 
 export type ArticleImageBlok = SbBlock & {
