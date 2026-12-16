@@ -621,6 +621,12 @@ export type ArticleTextBlok = SbBlock & {
   /** Markdown. Blank lines start a new paragraph. */
   body?: string;
   /**
+   * Added in Storyblok by hand, not from this repo: `"default"` or
+   * `"#005A8D"`. Kept in the schema so a push doesn't remove it, but the site
+   * doesn't render it.
+   */
+  text_color?: string;
+  /**
    *   body — the running copy
    *   lead — a bold statement introducing what follows
    *   note — small print: sources and references

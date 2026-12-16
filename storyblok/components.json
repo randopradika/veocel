@@ -1737,6 +1737,20 @@
         "type": "markdown",
         "description": "Blank lines start a new paragraph."
       },
+      "text_color": {
+        "type": "option",
+        "options": [
+          {
+            "name": "Default",
+            "value": "default"
+          },
+          {
+            "name": "Blue",
+            "value": "#005A8D"
+          }
+        ],
+        "default_value": "default"
+      },
       "style": {
         "type": "option",
         "options": [
